@@ -7,7 +7,7 @@ Allt körs från paddan. Home Assistant Green är datorn. Inget av detta är tes
 2. Säg till Claude. Claude lägger in filerna, startar bygget och rättar eventuella byggfel.
 
 ## B. Förbered
-3. Tv:n: Om > tryck 7 gånger på Build > Utvecklaralternativ > USB-felsökning på. Finns ”Nätverksfelsökning” eller ”ADB-felsökning” slår du på den också. Kontrollera tv:ns IP under Nätverk (förvalt 192.168.1.27; annars kör `export TV_HOST=<ip>` först).
+3. Tv:n: Om > tryck 7 gånger på Build > Utvecklaralternativ > USB-felsökning på. Finns ”Nätverksfelsökning” eller ”ADB-felsökning” slår du på den också. Kontrollera tv:ns IP under Nätverk (förvalt 192.168.1.25; annars kör `export TV_HOST=<ip>` först).
 4. Home Assistant: installera tillägget (appen) "Terminal & SSH" och öppna det.
 5. I terminalen:
 

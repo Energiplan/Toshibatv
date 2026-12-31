@@ -3,7 +3,7 @@
 set -euo pipefail
 BASE="$(cd "$(dirname "$0")" && pwd)"
 export HOME="$BASE/home"            # sparar ADB-nyckel mellan omstarter
-export TV_HOST="${TV_HOST:-192.168.1.27}"
+export TV_HOST="${TV_HOST:-192.168.1.25}"
 UP="$BASE/upstream"
 tv() { "$UP/tools/venv/bin/python" -I "$UP/tools/tv.py" "$@"; }
 ja() { read -r -p "$1 Skriv ja: " a; [ "$a" = ja ] || { echo "Avbrutet."; exit 1; }; }
