@@ -29,7 +29,7 @@ final class Weather {
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP | Gravity.END);
-        params.topMargin = Math.round(88 * dp);
+        params.topMargin = Math.round(116 * dp);
         params.rightMargin = Math.round(48 * dp);
         activity.addContentView(view, params);
         refresh(activity, view);

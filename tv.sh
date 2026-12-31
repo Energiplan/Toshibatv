@@ -34,7 +34,23 @@ case "${1:-}" in
     mkdir -p "$UP/launcher/app/build/outputs/apk/release"
     wget -O "$UP/launcher/app/build/outputs/apk/release/app-release.apk" "$APK_URL"
     SKIP_BUILD=1 "$UP/launcher/build-and-install.sh" ;;
-  tema)    "$UP/tools/theme.sh" "$BASE/tema" ;;
+  tema)
+    # Dölj alla appar utom brickraden. De nås via knappen Övriga appar.
+    GEN="$BASE/backup/gen/tema"
+    rm -rf "$GEN"; mkdir -p "$(dirname "$GEN")"; cp -r "$BASE/tema" "$GEN"
+    Q='cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category'
+    { tv "$Q.LEANBACK_LAUNCHER"; tv "$Q.LAUNCHER"; } > "$BASE/backup/startbara.txt"
+    python3 - "$GEN/config.json" "$BASE/backup/startbara.txt" <<'PY'
+import json, re, sys
+cfg = json.load(open(sys.argv[1], encoding="utf-8"))
+found = set(re.findall(r"^\s*([A-Za-z][\w.]+)/", open(sys.argv[2], encoding="utf-8").read(), re.M))
+if not found:
+    sys.exit("Hittade inga appar på tv:n, avbryter.")
+cfg["hidden_apps"] = sorted(found - set(cfg["dock_apps"]) - {"com.gathin.tvhome"})
+json.dump(cfg, open(sys.argv[1], "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+print("Döljer", len(cfg["hidden_apps"]), "appar från startsidan")
+PY
+    "$UP/tools/theme.sh" "$GEN" ;;
   nyar)    "$UP/tools/theme.sh" "$UP/themes/new-year" ;;
   angra)
     ja "Återställa tv:n till originalskärmen?"
