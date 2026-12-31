@@ -22,4 +22,9 @@ replace("res/values-sv/strings.xml", '<string name="good_night">God natt</string
         '<string name="good_night">Dags att sova?</string>')
 replace("res/values-sv/strings.xml", '<string name="app_library">Appbibliotek</string>',
         '<string name="app_library">Övriga appar</string>')
+# Signera alltid med samma nyckel, annars går appen inte att uppdatera på tv:n.
+with open(root.parents[1] / "build.gradle", "a", encoding="utf-8") as g:
+    g.write("\nandroid.signingConfigs.debug {\n"
+            "    storeFile rootProject.file('../../debug.keystore')\n"
+            "    storePassword 'android'\n    keyAlias 'androiddebugkey'\n    keyPassword 'android'\n}\n")
 print("Ändringarna är inlagda.")

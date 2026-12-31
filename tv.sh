@@ -34,6 +34,13 @@ case "${1:-}" in
     mkdir -p "$UP/launcher/app/build/outputs/apk/release"
     wget -O "$UP/launcher/app/build/outputs/apk/release/app-release.apk" "$APK_URL"
     SKIP_BUILD=1 "$UP/launcher/build-and-install.sh" ;;
+  byt)
+    # Engångsbyte: tar bort den gamla appen (annan signatur) så att den nya kan installeras.
+    ja "Byta ut startsidan? Originalskärmen visas en kort stund."
+    tv 'pm enable --user 0 com.google.android.tvlauncher'
+    tv 'pm uninstall com.gathin.tvhome'
+    APK_URL=https://github.com/Energiplan/Toshibatv/releases/latest/download/app-release.apk bash "$BASE/tv.sh" installera
+    bash "$BASE/tv.sh" tema ;;
   tema)
     # Dölj alla appar utom brickraden. De nås via knappen Övriga appar.
     GEN="$BASE/backup/gen/tema"
@@ -59,5 +66,5 @@ PY
     echo "Stäng nu av USB- och nätverksfelsökning på tv:n och starta om den."
     read -r -p "Tryck retur när tv:n startat om. " _
     "$UP/tools/venv/bin/python" -I "$UP/tools/adb-closed.py" "$TV_HOST" ;;
-  *) echo "Kommandon: forbered kolla stada installera tema nyar angra klart" ;;
+  *) echo "Kommandon: forbered kolla stada installera byt tema nyar angra klart" ;;
 esac
