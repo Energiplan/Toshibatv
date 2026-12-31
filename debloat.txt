@@ -15,4 +15,4 @@ com.google.android.backdrop
 # com.google.android.apps.nbu.smartconnect.tv
 # com.mediatek.wwtv.mediaplayer
 # fusion.android.tv.demo   (kan styra ingångsknappen på vissa Vestel-tv, låt vara)
-com.google.android.tvlauncher
+# com.google.android.tvlauncher stängs av av installationen, först när den nya startsidan fungerar.
