@@ -1,18 +1,30 @@
-# Utgångslista för Toshiba/Vestel, Android TV 11. Jämför med din tv innan du kör.
-# Rader som börjar med # lämnas orörda.
+# Utgångslista för din Toshiba (Vestel/MediaTek, Android TV 11), avstämd mot paketlistan 2026-12-31.
+# Appar stängs av, de avinstalleras inte. "bash tv.sh angra" slår på dem igen.
+# Spårning och loggning
 com.vestel.vestelreporter
-android.autoinstalls.config.vestel.cosmos
-com.google.android.tvrecommendations
-com.google.android.leanbacklauncher.partnercustomizer
+com.vestel.tv.smartlogger
+android.autoinstalls.config.vestel.medusa
 com.google.android.feedback
+# Rekommendationer och appar ni inte använder
+com.google.android.tvrecommendations
+com.mediatek.android.leanbacklauncher.partnercustomizer
 com.google.android.syncadapters.calendar
 com.google.android.videos
 com.google.android.play.games
 com.google.android.youtube.tvmusic
 com.google.android.backdrop
-# Valfritt: ta bort # för att stänga av
+# Brittiska Freeview-appar
+uk.co.freeview.amc_catchup
+uk.co.freeview.amc_horror
+uk.co.freeview.bbc
+uk.co.freeview.bbc_sounds
+uk.co.freeview.ch4_vod
+uk.co.freeview.ch5
+uk.co.freeview.explore
+uk.co.freeview.itv
+uk.co.freeview.onnow
+uk.co.freeview.stv
+uk.co.freeview.uktv
+# Valfritt: ta bort # för att stänga av Prime Video
 # com.amazon.amazonvideo.livingroom
-# com.google.android.apps.nbu.smartconnect.tv
-# com.mediatek.wwtv.mediaplayer
-# fusion.android.tv.demo   (kan styra ingångsknappen på vissa Vestel-tv, låt vara)
 # com.google.android.tvlauncher stängs av av installationen, först när den nya startsidan fungerar.
