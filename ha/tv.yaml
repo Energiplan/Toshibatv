@@ -1,0 +1,52 @@
+views:
+  - title: Hem
+    path: hem
+    panel: true
+    cards:
+      - type: horizontal-stack
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: markdown
+                content: |
+                  {% set n = now() %}
+                  {% set dagar = ['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'] %}
+                  # {{ n.strftime('%H:%M') }}
+                  ## {{ dagar[n.weekday()] }} {{ n.day }}/{{ n.month }}
+              - type: weather-forecast
+                entity: weather.forecast_home
+                forecast_type: daily
+              - type: markdown
+                content: |
+                  {% set t = state_attr('weather.forecast_home','temperature') | float(10) %}
+                  {% set w = states('weather.forecast_home') %}
+                  ## {% if w in ['rainy','pouring','lightning-rainy','snowy-rainy'] %}☔ Regnkläder{% elif t < 3 %}🧤 Mössa och vantar{% elif t < 12 %}🧥 Jacka{% else %}👕 Lätta kläder{% endif %}
+          - type: vertical-stack
+            cards:
+              - type: markdown
+                content: |
+                  {% set n = now() %}
+                  {% set wd = n.weekday() %}
+                  {% set idag = wd < 5 and (n.hour * 60 + n.minute) < 510 %}
+                  {% set d = wd if idag else (wd + 1 if wd < 4 else 0) %}
+                  {% set ids = ['mandag','tisdag','onsdag','torsdag','fredag'] %}
+                  {% set namn = ['måndag','tisdag','onsdag','torsdag','fredag'] %}
+                  {% if is_state('input_boolean.lovlage','on') %}
+                  # 🎉 Lov!
+                  Ingen packning behövs.
+                  {% else %}
+                  # 🎒 Ta med {{ 'idag' if idag else 'på ' ~ namn[d] }}
+                  {% set saker = states('input_text.ta_med_' ~ ids[d]) %}
+                  {% if saker in ['', 'unknown', 'unavailable'] %}
+                  ## Inget särskilt
+                  {% else %}
+                  {% for s in saker.split(',') %}
+                  ## ✅ {{ s | trim }}
+                  {% endfor %}
+                  {% endif %}
+                  {% endif %}
+              - type: calendar
+                title: På gång
+                initial_view: listWeek
+                entities:
+                  - calendar.familj

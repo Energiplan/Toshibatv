@@ -1,0 +1,45 @@
+{
+  "dock_apps": [
+    "com.netflix.ninja",
+    "com.google.android.youtube.tv",
+    "com.disney.disneyplus",
+    "com.skyshowtime.skyshowtime.google",
+    "se.svt.android.svtplay",
+    "se.tv4.tv4playtab"
+  ],
+  "fill_dock": false,
+  "columns": 6,
+  "rows_below_dock": 0,
+  "background_color": "#4A3C2D",
+  "wallpaper": true,
+  "sky_intensity": 0,
+  "show_greeting": true,
+  "dock_title": false,
+  "dock_band": true,
+  "dock_glass": true,
+  "dock_opacity": 40,
+  "dock_even_padding": true,
+  "ambient_glow": false,
+  "app_glow": false,
+  "glass_style": "glass",
+  "icon_only_buttons": true,
+  "icon_only_inputs": true,
+  "focus_overshoot": false,
+  "advanced_effects": true,
+  "wallpaper_captions": false,
+  "wallpaper_rotation_minutes": 20,
+  "wallpaper_moods": {
+    "morning": [
+      "morgon.jpg"
+    ],
+    "evening": [
+      "kvall.jpg"
+    ],
+    "night": [
+      "natt.jpg"
+    ]
+  },
+  "app_library": true,
+  "library_ok_opens": true,
+  "show_library_pill": true
+}
