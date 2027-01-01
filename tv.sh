@@ -8,6 +8,15 @@ UP="$BASE/upstream"
 tv() { "$UP/tools/venv/bin/python" -I "$UP/tools/tv.py" "$@"; }
 ja() { read -r -p "$1 Skriv ja: " a; [ "$a" = ja ] || { echo "Avbrutet."; exit 1; }; }
 
+# Terminalen glömmer Python när tillägget startas om. Lägg då tillbaka det först.
+case "${1:-}" in
+  kolla|stada|installera|byt|tema|nyar|angra|klart)
+    if ! "$UP/tools/venv/bin/python" -c '' 2>/dev/null; then
+      echo "Lägger tillbaka Python, tar någon minut..."
+      bash "$BASE/tv.sh" forbered
+    fi ;;
+esac
+
 case "${1:-}" in
   forbered)
     apk add --no-cache bash git python3 py3-pip coreutils grep sed gawk
