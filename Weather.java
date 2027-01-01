@@ -12,6 +12,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 /** Temperatur och en rad om vädret, uppe till höger. Data från Open-Meteo (ingen nyckel). */
 final class Weather {
@@ -33,6 +35,32 @@ final class Weather {
         params.rightMargin = Math.round(48 * dp);
         activity.addContentView(view, params);
         refresh(activity, view);
+        attachCountdown(activity, dp);
+    }
+
+    /** Nedräkning till Åre, under vädret. Försvinner efter avresedagen. */
+    private static void attachCountdown(Activity activity, float dp) {
+        final TextView view = new TextView(activity);
+        view.setTextColor(Color.WHITE);
+        view.setTextSize(22);
+        view.setShadowLayer(8f, 0f, 2f, 0x99000000);
+        view.setFocusable(false);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.END);
+        params.topMargin = Math.round(176 * dp);
+        params.rightMargin = Math.round(48 * dp);
+        activity.addContentView(view, params);
+        final Runnable update = new Runnable() {
+            @Override public void run() {
+                long days = ChronoUnit.DAYS.between(LocalDate.now(), LocalDate.of(2027, 2, 5));
+                view.setText(days > 1 ? days + " dagar till Åre"
+                        : days == 1 ? "I morgon åker vi till Åre!"
+                        : days == 0 ? "Idag åker vi till Åre!" : "");
+                view.postDelayed(this, 60_000L);
+            }
+        };
+        update.run();
     }
 
     private static void refresh(final Activity activity, final TextView view) {
