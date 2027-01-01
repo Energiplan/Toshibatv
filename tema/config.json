@@ -12,6 +12,7 @@
   "rows_below_dock": 0,
   "background_color": "#4A3C2D",
   "wallpaper": true,
+  "wallpaper_true_color": true,
   "sky_intensity": 0,
   "show_greeting": true,
   "dock_title": false,
